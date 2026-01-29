@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Unity Mini Project — Package Runner — Interactive Lesson + Teacher Unlock</title>
+  <style>
+    :root{--bg:#0b1220;--card:#121b33;--line:#223055;--text:#eaf1ff;--muted:#9bb0d8;--accent:#66d9ff;--ok:#2ee59d;--bad:#ff5a7a;--warn:#ffd166;--r:16px;}
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;}
+    body{margin:0;background:linear-gradient(180deg,#070c16,#0b1220);color:var(--text);}
+    header{max-width:1040px;margin:0 auto;padding:18px 14px;}
+    h1{margin:0 0 6px;font-size:20px;}
+    p{margin:0;color:var(--muted);line-height:1.45;}
+    main{max-width:1040px;margin:0 auto;padding:0 14px 26px;display:grid;gap:12px;}
+    .card{border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.03);overflow:hidden;}
+    .hd{padding:12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    .title{font-weight:900;}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--muted);font-size:12px;white-space:nowrap;}
+    .pill b{color:var(--text);}
+    .bd{padding:12px;}
+    .step{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.16);padding:12px;}
+    .step h2{margin:0 0 8px;font-size:16px;}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+    .btn{appearance:none;border:1px solid var(--line);background:rgba(102,217,255,.10);color:var(--text);padding:10px 12px;border-radius:12px;font-weight:800;cursor:pointer;}
+    .btn:hover{background:rgba(102,217,255,.14);}
+    .btn.secondary{background:rgba(255,255,255,.05);}
+    .btn.good{background:rgba(46,229,157,.12);}
+    .btn.bad{background:rgba(255,90,122,.12);}
+    .list{margin:10px 0 0;padding:0;display:grid;gap:8px;}
+    .li{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);}
+    .li input{margin-top:2px;}
+    .li .t{font-weight:900;}
+    .li .s{color:var(--muted);font-size:12px;line-height:1.35;margin-top:2px;}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);font-size:12px;}
+    textarea{width:100%;min-height:540px;resize:vertical;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;outline:none;tab-size:2;}
+    textarea[readonly]{caret-color:transparent;}
+    .hint{color:var(--muted);font-size:12px;line-height:1.4;}
+    .status{margin-top:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.18);}
+    .status.ok{border-color:rgba(46,229,157,.35);background:rgba(46,229,157,.06);}
+    .status.bad{border-color:rgba(255,90,122,.35);background:rgba(255,90,122,.06);}
+    .status .top{font-weight:900;}
+    .status .msg{margin-top:4px;color:var(--muted);font-size:12px;line-height:1.35;}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    @media (max-width:900px){.grid2{grid-template-columns:1fr;}}
+    input[type="text"],input[type="password"]{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--text);outline:none;}
+    .small{font-size:12px;color:var(--muted);}
+    .bar{height:10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);overflow:hidden;}
+    .bar>div{height:100%;width:0%;background:rgba(46,229,157,.65);}
+    .tagRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+    .tag{font-size:12px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--muted);border-radius:999px;padding:6px 10px;}
+    .tag b{color:var(--text);}
+    details{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.16);padding:10px 12px;margin-top:10px;}
+    details summary{cursor:pointer;font-weight:900;color:var(--text);}
+    .callout{border:1px solid rgba(102,217,255,.28);background:rgba(102,217,255,.06);border-radius:14px;padding:10px 12px;color:var(--muted);font-size:12px;line-height:1.5;}
+    .unlock{border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:14px;padding:10px;margin-top:10px;}
+    .unlockTop{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;user-select:none;}
+    .unlockTitle{font-weight:900;display:flex;align-items:center;gap:8px;}
+    .lockDot{width:10px;height:10px;border-radius:999px;background:var(--warn);box-shadow:0 0 0 4px rgba(255,209,102,.12);}
+    .unlockBody{margin-top:10px;display:none;}
+    .unlockBody.show{display:block;}
+    .modePill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--muted);font-size:12px;}
+    .modePill b{color:var(--text);}
+    .hr{height:1px;background:var(--line);margin:10px 0;opacity:.8;}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Unity Mini Project — “Package Runner”</h1>
+  <p>UI button-controlled delivery game: pick up packages, carry them, and tap THROW to launch them into drop zones. Uses <b>Rigidbody</b> + <b>Animator state machine</b> driven by <b>SetFloat</b>, <b>SetBool</b>, <b>SetTrigger</b>.</p>
+  <div class="tagRow">
+    <div class="tag"><b>Core:</b> variables • properties • return types</div>
+    <div class="tag"><b>Data:</b> arrays • lists • dictionaries</div>
+    <div class="tag"><b>UI:</b> buttons (hold + tap)</div>
+    <div class="tag"><b>Anim:</b> SetFloat • SetBool • SetTrigger</div>
+  </div>
+  <div class="callout" style="margin-top:10px;">
+    <b>Goal:</b>
+    <ol style="margin:8px 0 0 18px;">
+      <li>Hold LEFT/RIGHT to move. Tap JUMP. Tap THROW.</li>
+      <li>Collide with a package to pick it up (list updates).</li>
+      <li>Deliver to the correct drop zone (dictionary updates).</li>
+      <li>Animator uses: Speed float, IsGrounded bool, IsCarrying bool, Jump/Throw triggers.</li>
+    </ol>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="hd">
+      <div class="title">Student Info</div>
+      <div class="pill">Progress: <b id="pct">0%</b> • Steps done: <b id="done">0</b>/8</div>
+    </div>
+    <div class="bd">
+      <div class="grid2">
+        <div><div class="small">Student Name</div><input id="name" type="text" placeholder="Type your name" /></div>
+        <div><div class="small">Date</div><input id="date" type="text" placeholder="e.g., Jan 29, 2026" /></div>
+      </div>
+      <div style="margin-top:10px;" class="bar"><div id="bar"></div></div>
+      <div class="hint" style="margin-top:8px;">If “nothing happens”: (1) Buttons not wired, (2) Animator params misspelled, (3) Package tag not <span class="mono">Package</span>.</div>
+    </div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 1 — Project Setup</div><div class="pill"><b>5 min</b></div></div>
+    <div class="bd"><div class="step">
+      <h2>Create the project</h2>
+      <div class="list">
+        <div class="li"><input class="cb s1" type="checkbox" /><div><div class="t">New 3D project</div><div class="s">Name: <span class="mono">PackageRunnerLab</span></div></div></div>
+        <div class="li"><input class="cb s1" type="checkbox" /><div><div class="t">Save scene</div><div class="s">Scene: <span class="mono">RunnerLab</span></div></div></div>
+        <div class="li"><input class="cb s1" type="checkbox" /><div><div class="t">Folders</div><div class="s"><span class="mono">Scripts</span>, <span class="mono">Prefabs</span>, <span class="mono">Materials</span>, <span class="mono">Animations</span>, <span class="mono">UI</span></div></div></div>
+      </div>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark1">Mark Step 1 Complete</button></div>
+      <div id="st1"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 2 — Level + Player (Rigidbody)</div><div class="pill"><b>10 min</b></div></div>
+    <div class="bd"><div class="step">
+      <h2>Make a simple lane</h2>
+      <div class="list">
+        <div class="li"><input class="cb s2" type="checkbox" /><div><div class="t">Ground</div><div class="s">Plane named <span class="mono">Ground</span>.</div></div></div>
+        <div class="li"><input class="cb s2" type="checkbox" /><div><div class="t">Two side rails</div><div class="s">Two long cubes left/right.</div></div></div>
+        <div class="li"><input class="cb s2" type="checkbox" /><div><div class="t">Player</div><div class="s">Capsule named <span class="mono">Player</span> at (0,1,0).</div></div></div>
+        <div class="li"><input class="cb s2" type="checkbox" /><div><div class="t">Add Rigidbody</div><div class="s">Freeze Rotation X+Z.</div></div></div>
+        <div class="li"><input class="cb s2" type="checkbox" /><div><div class="t">Add child “Hand”</div><div class="s">Empty child named <span class="mono">Hand</span>.</div></div></div>
+      </div>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark2">Mark Step 2 Complete</button></div>
+      <div id="st2"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 3 — UI Buttons</div><div class="pill"><b>10 min</b></div></div>
+    <div class="bd"><div class="step">
+      <h2>Make controls</h2>
+      <div class="callout"><b>Hold</b> Left/Right for movement. <b>Tap</b> Jump/Throw for actions.</div>
+      <div class="list">
+        <div class="li"><input class="cb s3" type="checkbox" /><div><div class="t">Canvas + EventSystem</div><div class="s">UI → Canvas. Ensure EventSystem exists.</div></div></div>
+        <div class="li"><input class="cb s3" type="checkbox" /><div><div class="t">4 buttons</div><div class="s"><span class="mono">BtnLeft</span>, <span class="mono">BtnRight</span>, <span class="mono">BtnJump</span>, <span class="mono">BtnThrow</span></div></div></div>
+        <div class="li"><input class="cb s3" type="checkbox" /><div><div class="t">Place them</div><div class="s">Left/Right bottom-left. Jump/Throw bottom-right.</div></div></div>
+      </div>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark3">Mark Step 3 Complete</button></div>
+      <div id="st3"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 4 — Packages + Drop Zones</div><div class="pill"><b>12 min</b></div></div>
+    <div class="bd"><div class="step">
+      <h2>Create prefabs + spawn points</h2>
+      <div class="list">
+        <div class="li"><input class="cb s4" type="checkbox" /><div><div class="t">Create tag</div><div class="s">Tag: <span class="mono">Package</span></div></div></div>
+        <div class="li"><input class="cb s4" type="checkbox" /><div><div class="t">PackageRed prefab</div><div class="s">Cube ~0.4, tag Package, Rigidbody ON, collider ON, make prefab.</div></div></div>
+        <div class="li"><input class="cb s4" type="checkbox" /><div><div class="t">PackageBlue prefab</div><div class="s">Same, different color, make prefab.</div></div></div>
+        <div class="li"><input class="cb s4" type="checkbox" /><div><div class="t">Spawn points (ARRAY)</div><div class="s">5 empties: <span class="mono">PK_SP_0..4</span></div></div></div>
+        <div class="li"><input class="cb s4" type="checkbox" /><div><div class="t">Drop zones</div><div class="s">2 trigger cubes: <span class="mono">DropRed</span>, <span class="mono">DropBlue</span></div></div></div>
+      </div>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark4">Mark Step 4 Complete</button></div>
+      <div id="st4"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 5 — Scripts (Student + Teacher Unlock)</div><div class="pill"><span class="modePill">Mode: <b id="modeLabel">Student</b></span></div></div>
+    <div class="bd"><div class="step">
+      <h2>Create 3 scripts and paste code</h2>
+      <div class="callout">
+        <ol style="margin:8px 0 0 18px;">
+          <li>Create <span class="mono">RunnerController.cs</span></li>
+          <li>Create <span class="mono">UIButtonHold.cs</span></li>
+          <li>Create <span class="mono">Package.cs</span></li>
+          <li>Replace each file’s content with the code below.</li>
+        </ol>
+      </div>
+
+      <div class="row" style="justify-content:space-between; margin-top:10px;">
+        <div class="row">
+          <button class="btn" id="copyScript">Copy Script in Box</button>
+          <button class="btn secondary" id="selectAll">Select All</button>
+          <button class="btn secondary" id="downloadTxt">Download .txt</button>
+          <button class="btn secondary" id="checkKeywords">Quick Script Check</button>
+        </div>
+        <span class="modePill">Mode: <b id="modeLabel2">Student</b></span>
+      </div>
+
+      <div class="unlock" id="unlockPanel">
+        <div class="unlockTop" id="unlockTop">
+          <div class="unlockTitle"><span class="lockDot" id="lockDot"></span> Teacher Unlock</div>
+          <div class="hint" id="unlockHint">Click to expand</div>
+        </div>
+        <div class="unlockBody" id="unlockBody">
+          <div class="grid2">
+            <div>
+              <div class="small">Teacher Password</div>
+              <input id="pw" type="password" placeholder="Enter password" />
+              <label class="hint" style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+                <input id="showPw" type="checkbox" /> Show password
+              </label>
+            </div>
+            <div>
+              <div class="small">Actions</div>
+              <div class="row">
+                <button class="btn good" id="unlockBtn">Unlock Teacher Mode</button>
+                <button class="btn bad" id="relockBtn" style="display:none;">Re-lock Student Mode</button>
+              </div>
+            </div>
+          </div>
+          <div id="unlockStatus"></div>
+        </div>
+      </div>
+
+      <textarea id="code" readonly spellcheck="false" style="margin-top:10px;"></textarea>
+      <div id="copyStatus"></div>
+
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark5">Mark Step 5 Complete</button></div>
+      <div id="st5"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 6 — Animator State Machine</div><div class="pill"><b>12 min</b></div></div>
+    <div class="bd"><div class="step">
+      <h2>Create Animator Controller</h2>
+      <div class="callout">
+        <b>Parameters (exact spelling):</b> <span class="mono">Speed</span> (Float), <span class="mono">IsGrounded</span> (Bool),
+        <span class="mono">IsCarrying</span> (Bool), <span class="mono">Jump</span> (Trigger), <span class="mono">Throw</span> (Trigger).
+        <div class="hr"></div>
+        Idle↔Run uses Speed. Any State → Jump/Throw uses triggers. Carry uses IsCarrying.
+      </div>
+      <div class="list">
+        <div class="li"><input class="cb s6" type="checkbox" /><div><div class="t">Create controller</div><div class="s">Animations → <span class="mono">RunnerAC</span>, assign to Player Animator.</div></div></div>
+        <div class="li"><input class="cb s6" type="checkbox" /><div><div class="t">Add parameters</div><div class="s">Speed/IsGrounded/IsCarrying/Jump/Throw</div></div></div>
+        <div class="li"><input class="cb s6" type="checkbox" /><div><div class="t">Transitions</div><div class="s">Idle↔Run, AnyState→Jump, AnyState→Throw, Carry with IsCarrying.</div></div></div>
+      </div>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark6">Mark Step 6 Complete</button></div>
+      <div id="st6"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 7 — Wiring</div><div class="pill"><b>10 min</b></div></div>
+    <div class="bd"><div class="step">
+      <h2>Inspector + button hookup</h2>
+      <div class="list">
+        <div class="li"><input class="cb s7" type="checkbox" /><div><div class="t">RunnerController on Player</div><div class="s">Assign rb, anim, hand.</div></div></div>
+        <div class="li"><input class="cb s7" type="checkbox" /><div><div class="t">Assign prefabs</div><div class="s">Red/Blue package prefabs.</div></div></div>
+        <div class="li"><input class="cb s7" type="checkbox" /><div><div class="t">Assign spawn points</div><div class="s">Array size=5, drag PK_SP_0..4.</div></div></div>
+        <div class="li"><input class="cb s7" type="checkbox" /><div><div class="t">BtnLeft UIButtonHold</div><div class="s">motor=Player, direction=-1</div></div></div>
+        <div class="li"><input class="cb s7" type="checkbox" /><div><div class="t">BtnRight UIButtonHold</div><div class="s">motor=Player, direction=+1</div></div></div>
+        <div class="li"><input class="cb s7" type="checkbox" /><div><div class="t">BtnJump OnClick</div><div class="s">RunnerController.Jump()</div></div></div>
+        <div class="li"><input class="cb s7" type="checkbox" /><div><div class="t">BtnThrow OnClick</div><div class="s">RunnerController.Throw()</div></div></div>
+      </div>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark7">Mark Step 7 Complete</button></div>
+      <div id="st7"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 8 — Submit</div><div class="pill"><b>Required</b></div></div>
+    <div class="bd"><div class="step">
+      <div class="list">
+        <div class="li"><input class="cb s8" type="checkbox" /><div><div class="t">Screenshot 1</div><div class="s">UI + movement.</div></div></div>
+        <div class="li"><input class="cb s8" type="checkbox" /><div><div class="t">Screenshot 2</div><div class="s">Animator parameters visible changing.</div></div></div>
+        <div class="li"><input class="cb s8" type="checkbox" /><div><div class="t">Reflection</div><div class="s">2–4 sentences: one bug + fix.</div></div></div>
+      </div>
+      <div class="grid2" style="margin-top:10px;">
+        <div><div class="small">Reflection</div><textarea id="reflection" style="min-height:140px;"></textarea></div>
+        <div>
+          <div class="small">Submission</div>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn" id="copySubmission">Copy Submission</button>
+            <button class="btn bad" id="resetPage">Reset Page</button>
+          </div>
+          <div id="submitStatus"></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark8">Mark Step 8 Complete</button></div>
+      <div id="st8"></div>
+    </div></div>
+  </div>
+</main>
+
+<script>
+  const TEACHER_PASSWORD = "RHS2026";
+
+  const FULL_SCRIPT = `// RunnerController.cs (Teacher)
+using System.Collections.Generic;
+using UnityEngine;
+
+public class RunnerController : MonoBehaviour
+{
+    [SerializeField] private Rigidbody rb;
+    [SerializeField] private Animator anim;
+    [SerializeField] private Transform hand;
+
+    [SerializeField] private float moveSpeed = 6f;
+    [SerializeField] private float jumpImpulse = 6.5f;
+    [SerializeField] private float throwImpulse = 7f;
+
+    [SerializeField] private float groundRay = 0.7f;
+    [SerializeField] private LayerMask groundMask = ~0;
+
+    [SerializeField] private GameObject packageRedPrefab;
+    [SerializeField] private GameObject packageBluePrefab;
+    [SerializeField] private Transform[] packageSpawnPoints; // ARRAY
+
+    public int Deliveries { get; private set; } = 0;
+    public bool IsCarrying => carried != null;
+
+    private readonly List<GameObject> inventory = new List<GameObject>(); // LIST
+    private readonly Dictionary<string, int> deliveredByType = new Dictionary<string, int>(); // DICT
+
+    private float moveAxis = 0f;
+    private GameObject carried;
+
+    void Start()
+    {
+        if (rb == null) rb = GetComponent<Rigidbody>();
+        if (anim == null) anim = GetComponentInChildren<Animator>();
+
+        deliveredByType["Red"] = 0;
+        deliveredByType["Blue"] = 0;
+
+        SpawnPackages();
+    }
+
+    void FixedUpdate()
+    {
+        MovePhysics();
+        UpdateAnimator();
+    }
+
+    public void SetMoveAxis(float axis)
+    {
+        moveAxis = Mathf.Clamp(axis, -1f, 1f);
+    }
+
+    public void Jump()
+    {
+        if (!IsGrounded()) return;
+        rb.AddForce(Vector3.up * jumpImpulse, ForceMode.Impulse);
+        anim.SetTrigger("Jump");
+    }
+
+    public void Throw()
+    {
+        if (!CanThrow()) return;
+
+        GameObject p = carried;
+        carried = null;
+
+        p.transform.SetParent(null);
+
+        Rigidbody prb = p.GetComponent<Rigidbody>();
+        if (prb != null)
+        {
+            prb.isKinematic = false;
+            prb.velocity = Vector3.zero;
+            prb.AddForce(transform.forward * throwImpulse + Vector3.up * 1.5f, ForceMode.Impulse);
+        }
+
+        anim.SetTrigger("Throw");
+    }
+
+    bool CanThrow()
+    {
+        return carried != null;
+    }
+
+    void MovePhysics()
+    {
+        Vector3 v = rb.velocity;
+        v.x = moveAxis * moveSpeed;
+        rb.velocity = v;
+    }
+
+    bool IsGrounded()
+    {
+        return Physics.Raycast(transform.position, Vector3.down, groundRay, groundMask);
+    }
+
+    float SpeedAbs()
+    {
+        return Mathf.Abs(rb.velocity.x);
+    }
+
+    void UpdateAnimator()
+    {
+        anim.SetFloat("Speed", SpeedAbs());
+        anim.SetBool("IsGrounded", IsGrounded());
+        anim.SetBool("IsCarrying", IsCarrying);
+    }
+
+    void SpawnPackages()
+    {
+        if (packageSpawnPoints == null || packageSpawnPoints.Length == 0) return;
+
+        for (int i = 0; i < packageSpawnPoints.Length; i++)
+        {
+            Transform sp = packageSpawnPoints[i];
+            if (sp == null) continue;
+
+            GameObject prefab = (i % 2 == 0) ? packageRedPrefab : packageBluePrefab;
+            if (prefab == null) continue;
+
+            Instantiate(prefab, sp.position, Quaternion.identity);
+        }
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (!collision.collider.CompareTag("Package")) return;
+        if (carried != null) return;
+
+        Package pkg = collision.collider.GetComponent<Package>();
+        if (pkg == null) return;
+
+        Pickup(collision.collider.gameObject);
+        Debug.Log("Picked up: " + pkg.TypeName);
+    }
+
+    void Pickup(GameObject packageObj)
+    {
+        carried = packageObj;
+        inventory.Add(packageObj);
+
+        if (hand != null)
+        {
+            carried.transform.SetParent(hand);
+            carried.transform.localPosition = Vector3.zero;
+            carried.transform.localRotation = Quaternion.identity;
+        }
+
+        Rigidbody prb = carried.GetComponent<Rigidbody>();
+        if (prb != null) prb.isKinematic = true;
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (inventory.Count == 0) return;
+
+        GameObject last = inventory[inventory.Count - 1];
+        if (last == null) return;
+
+        Package pkg = last.GetComponent<Package>();
+        if (pkg == null) return;
+
+        if (other.name == "DropRed" && pkg.TypeName == "Red") AddDelivery("Red", 1);
+        if (other.name == "DropBlue" && pkg.TypeName == "Blue") AddDelivery("Blue", 1);
+    }
+
+    int AddDelivery(string type, int amount)
+    {
+        Deliveries += amount;
+
+        if (!deliveredByType.ContainsKey(type)) deliveredByType[type] = 0;
+        deliveredByType[type] += amount;
+
+        Debug.Log($"Delivered {type}! Total={Deliveries} | Red={deliveredByType["Red"]} Blue={deliveredByType["Blue"]}");
+        return Deliveries;
+    }
+}
+
+// UIButtonHold.cs (Teacher)
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class UIButtonHold : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+{
+    public RunnerController motor;
+    [Range(-1f, 1f)] public float direction = 0f;
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (motor != null) motor.SetMoveAxis(direction);
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        if (motor != null) motor.SetMoveAxis(0f);
+    }
+}
+
+// Package.cs (Teacher)
+using UnityEngine;
+
+public class Package : MonoBehaviour
+{
+    [SerializeField] private string typeName = "Red";
+    public string TypeName => typeName;
+}`;
+
+  const STUDENT_SCRIPT = `// RunnerController.cs (Student)
+using System.Collections.Generic;
+using UnityEngine;
+
+public class RunnerController : MonoBehaviour
+{
+    [SerializeField] private Rigidbody rb;
+    [SerializeField] private Animator anim;
+    [SerializeField] private Transform hand;
+
+    [SerializeField] private float moveSpeed = 6f;
+    [SerializeField] private float jumpImpulse = 6.5f;
+    [SerializeField] private float throwImpulse = 7f;
+
+    [SerializeField] private float groundRay = 0.7f;
+    [SerializeField] private LayerMask groundMask = ~0;
+
+    [SerializeField] private GameObject packageRedPrefab;
+    [SerializeField] private GameObject packageBluePrefab;
+    [SerializeField] private Transform[] packageSpawnPoints; // ARRAY
+
+    // TODO 1: Property
+    // public int Deliveries { get; private set; } = 0;
+
+    // TODO 2: Property bool
+    // public bool IsCarrying => carried != null;
+
+    // TODO 3: List
+    // private readonly List<GameObject> inventory = new List<GameObject>();
+
+    // TODO 4: Dictionary
+    // private readonly Dictionary<string, int> deliveredByType = new Dictionary<string, int>();
+
+    private float moveAxis = 0f;
+    private GameObject carried;
+
+    void Start()
+    {
+        if (rb == null) rb = GetComponent<Rigidbody>();
+        if (anim == null) anim = GetComponentInChildren<Animator>();
+
+        // TODO 5: init dictionary keys
+        // deliveredByType["Red"] = 0;
+        // deliveredByType["Blue"] = 0;
+
+        SpawnPackages();
+    }
+
+    void FixedUpdate()
+    {
+        MovePhysics();
+        UpdateAnimator();
+    }
+
+    public void SetMoveAxis(float axis)
+    {
+        // TODO 6: clamp
+        // moveAxis = Mathf.Clamp(axis, -1f, 1f);
+    }
+
+    public void Jump()
+    {
+        // TODO 7: grounded check
+        // if (!IsGrounded()) return;
+
+        // TODO 8: impulse + trigger
+        // rb.AddForce(Vector3.up * jumpImpulse, ForceMode.Impulse);
+        // anim.SetTrigger("Jump");
+    }
+
+    public void Throw()
+    {
+        // TODO 9: can throw?
+        // if (!CanThrow()) return;
+
+        // TODO 10: detach + enable rb + addforce + trigger
+        // anim.SetTrigger("Throw");
+    }
+
+    // TODO 11: bool return
+    bool CanThrow(){ return false; }
+
+    void MovePhysics()
+    {
+        Vector3 v = rb.velocity;
+        v.x = moveAxis * moveSpeed;
+        rb.velocity = v;
+    }
+
+    // TODO 12: bool return raycast
+    bool IsGrounded(){ return false; }
+
+    // TODO 13: float return abs speed
+    float SpeedAbs(){ return 0f; }
+
+    void UpdateAnimator()
+    {
+        // TODO 14: SetFloat Speed
+        // TODO 15: SetBool IsGrounded
+        // TODO 16: SetBool IsCarrying
+    }
+
+    void SpawnPackages()
+    {
+        if (packageSpawnPoints == null || packageSpawnPoints.Length == 0) return;
+        for (int i = 0; i < packageSpawnPoints.Length; i++)
+        {
+            Transform sp = packageSpawnPoints[i];
+            if (sp == null) continue;
+
+            GameObject prefab = (i % 2 == 0) ? packageRedPrefab : packageBluePrefab;
+            if (prefab == null) continue;
+
+            Instantiate(prefab, sp.position, Quaternion.identity);
+        }
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (!collision.collider.CompareTag("Package")) return;
+        if (carried != null) return;
+
+        Package pkg = collision.collider.GetComponent<Package>();
+        if (pkg == null) return;
+
+        // TODO 17: Pickup(collision.collider.gameObject);
+    }
+
+    void Pickup(GameObject packageObj)
+    {
+        // TODO 18: carried=..., inventory.Add, parent to hand, rb.isKinematic=true
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        // TODO 19: if correct zone name + correct package type => AddDelivery("Red"/"Blue",1)
+    }
+
+    int AddDelivery(string type, int amount)
+    {
+        // TODO 20: Deliveries += amount; dictionary update; return Deliveries;
+        return 0;
+    }
+}
+
+// UIButtonHold.cs (Student)
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class UIButtonHold : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+{
+    public RunnerController motor;
+    [Range(-1f, 1f)] public float direction = 0f;
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        // TODO 21: motor.SetMoveAxis(direction);
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        // TODO 22: motor.SetMoveAxis(0f);
+    }
+}
+
+// Package.cs (Student)
+using UnityEngine;
+
+public class Package : MonoBehaviour
+{
+    [SerializeField] private string typeName = "Red";
+    // TODO 23: public string TypeName => typeName;
+}`;
+
+  const TOTAL_STEPS = 8;
+  const done = Array(TOTAL_STEPS).fill(false);
+  const byId = (id)=>document.getElementById(id);
+
+  function setStatus(elId, ok, title, msg){
+    byId(elId).innerHTML = `<div class="status ${ok ? "ok":"bad"}"><div class="top">${ok ? "✅":"❌"} ${title}</div><div class="msg">${msg}</div></div>`;
+  }
+  function requireAllChecked(sel){
+    const boxes = [...document.querySelectorAll(sel)];
+    return boxes.length>0 && boxes.every(b=>b.checked);
+  }
+  function updateProgress(){
+    const c = done.filter(Boolean).length;
+    const pct = Math.round((c/TOTAL_STEPS)*100);
+    byId("done").textContent = c;
+    byId("pct").textContent = pct+"%";
+    byId("bar").style.width = pct+"%";
+  }
+  updateProgress();
+
+  function hookMark(btnId, idx, sel, msg){
+    byId(btnId).addEventListener("click", ()=>{
+      const ok = sel ? requireAllChecked(sel) : true;
+      done[idx]=ok;
+      setStatus("st"+(idx+1), ok, "Step "+(idx+1), ok?msg:"Check all boxes first.");
+      updateProgress();
+    });
+  }
+  hookMark("mark1",0,".cb.s1","Project ready.");
+  hookMark("mark2",1,".cb.s2","Player ready.");
+  hookMark("mark3",2,".cb.s3","UI ready.");
+  hookMark("mark4",3,".cb.s4","Packages ready.");
+  hookMark("mark5",4,null,"Scripts pasted.");
+  hookMark("mark6",5,".cb.s6","Animator ready.");
+  hookMark("mark7",6,".cb.s7","Wiring ready.");
+  hookMark("mark8",7,".cb.s8","Ready to submit.");
+
+  let studentMode = true;
+  const codeBox = byId("code");
+  const modeLabel = byId("modeLabel");
+  const modeLabel2 = byId("modeLabel2");
+  const lockDot = byId("lockDot");
+  const relockBtn = byId("relockBtn");
+
+  function renderCode(){
+    codeBox.value = studentMode ? STUDENT_SCRIPT : FULL_SCRIPT;
+    modeLabel.textContent = studentMode ? "Student" : "Teacher";
+    modeLabel2.textContent = studentMode ? "Student" : "Teacher";
+    lockDot.style.background = studentMode ? "var(--warn)" : "var(--ok)";
+    relockBtn.style.display = studentMode ? "none" : "inline-block";
+  }
+  renderCode();
+
+  byId("unlockTop").addEventListener("click", ()=>{
+    const b = byId("unlockBody");
+    const open = b.classList.toggle("show");
+    byId("unlockHint").textContent = open ? "Click to collapse" : "Click to expand";
+  });
+  byId("showPw").addEventListener("change", ()=>{
+    byId("pw").type = byId("showPw").checked ? "text" : "password";
+  });
+  function unlockStatus(ok,msg){
+    byId("unlockStatus").innerHTML = `<div class="status ${ok ? "ok":"bad"}"><div class="top">${ok ? "✅":"❌"} ${ok ? "Unlocked":"Denied"}</div><div class="msg">${msg}</div></div>`;
+  }
+  byId("unlockBtn").addEventListener("click", ()=>{
+    if ((byId("pw").value||"") !== TEACHER_PASSWORD){ unlockStatus(false,"Incorrect password."); return; }
+    studentMode=false; renderCode(); unlockStatus(true,"Teacher Mode enabled."); byId("pw").value="";
+  });
+  relockBtn.addEventListener("click", ()=>{ studentMode=true; renderCode(); unlockStatus(true,"Re-locked."); });
+
+  const copyStatus = byId("copyStatus");
+  function setCopyStatus(ok,title,msg){
+    copyStatus.innerHTML = `<div class="status ${ok?"ok":"bad"}"><div class="top">${ok?"✅":"❌"} ${title}</div><div class="msg">${msg}</div></div>`;
+  }
+  byId("copyScript").addEventListener("click", async ()=>{
+    try{ await navigator.clipboard.writeText(codeBox.value); setCopyStatus(true,"Copied!","Paste into the 3 scripts (replace everything)."); }
+    catch{ codeBox.focus(); codeBox.select(); setCopyStatus(false,"Clipboard blocked","Selected. Press Ctrl+C / Cmd+C."); }
+  });
+  byId("selectAll").addEventListener("click", ()=>{ codeBox.focus(); codeBox.select(); });
+  byId("downloadTxt").addEventListener("click", ()=>{
+    const blob = new Blob([codeBox.value], {type:"text/plain;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url; a.download= studentMode ? "PackageRunner_StudentScripts.txt" : "PackageRunner_TeacherScripts.txt";
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    setCopyStatus(true,"Downloaded","Text file downloaded (contains 3 scripts).");
+  });
+  byId("checkKeywords").addEventListener("click", ()=>{
+    const t=codeBox.value;
+    const req=["Rigidbody","Animator","SetFloat","SetBool","SetTrigger","List<","Dictionary<","Transform[]","bool IsGrounded","float SpeedAbs","int AddDelivery","IPointerDownHandler"];
+    const miss=req.filter(k=>!t.includes(k));
+    setCopyStatus(miss.length===0,"Keyword check", miss.length===0 ? (studentMode?"Looks good—finish TODOs.":"All requirements detected.") : ("Missing: "+miss.join(", ")));
+  });
+
+  byId("copySubmission").addEventListener("click", async ()=>{
+    const text =
+`Unity Mini Project — Package Runner
+Name: ${byId("name").value||"(no name)"}
+Date: ${byId("date").value||"(no date)"}
+
+Reflection:
+${byId("reflection").value||"(no reflection)"}
+
+Steps completed: ${done.filter(Boolean).length}/${TOTAL_STEPS}`;
+    try{ await navigator.clipboard.writeText(text); setStatus("submitStatus",true,"Submission copied","Paste into LMS + attach screenshots."); }
+    catch{ setStatus("submitStatus",false,"Clipboard blocked","Copy manually."); }
+  });
+  byId("resetPage").addEventListener("click", ()=>location.reload());
+</script>
+</body>
+</html>
